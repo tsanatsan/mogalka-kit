@@ -20,7 +20,14 @@
 | Модуль | Что даёт | Откуда | Состояние | Версии | Кто использует |
 |---|---|---|---|---|---|
 | [Машина](modules/vehicles/car/README.md) | Физика, подвеска, коробка передач и управление | [Club Racing](projects/club-racing.md) | 📦 пока внутри игры | нет | нет |
+| [Руки водителя](modules/vehicles/driver-hands/README.md) | Руки на руле с перехватом и переключение передач рукой, вид из глаз | [Мастерская рук](projects/hands-rig.md) | ✅ готов, можно брать | base 0.1.1 | нет |
 | [Капли на стекле](modules/vehicles/wet-glass/README.md) | Капли и дворники на лобовом стекле | [Club Racing](projects/club-racing.md) | 📦 пока внутри игры | нет | нет |
+
+## Бой
+
+| Модуль | Что даёт | Откуда | Состояние | Версии | Кто использует |
+|---|---|---|---|---|---|
+| [Руки с оружием](modules/combat/weapon-hands/README.md) | Две руки на любом оружии, вид из глаз: хват считается под твою модель, с двух рук и с одной | [Мастерская рук](projects/hands-rig.md) | ✅ готов, можно брать | base 0.1.0 | нет |
 
 ## Боты
 
@@ -61,10 +68,17 @@
 | [Звуки ударов](modules/audio/impact-sounds/README.md) | Удары и трение отдельными голосами | [Club Racing](projects/club-racing.md) | 📦 пока внутри игры | нет | нет |
 | [Очередь звуков](modules/audio/sound-priority/README.md) | Важные звуки слышны даже в гуще событий | [Fogline](projects/fogline.md) | 📦 пока внутри игры | нет | нет |
 
+## Инструменты
+
+| Модуль | Что даёт | Откуда | Состояние | Версии | Кто использует |
+|---|---|---|---|---|---|
+| [Мастерская рук](modules/tools/hands-rig/README.md) | Навык для Claude и расчёт, скелет, хват любого предмета, сборка рук, правила и ошибки | [Мастерская рук](projects/hands-rig.md) | ✅ готов, можно брать | base 0.1.0 | нет |
+
 ## Проекты
 
 | Проект | Жанр | Движок | Состояние | Берёт из набора | Что родилось здесь |
 |---|---|---|---|---|---|
 | [Club Racing](projects/club-racing.md) | гонки | Godot 4.7.2 | выпущен | ничего | [Боты для гонок](modules/ai/racing-bots/README.md), [Звуки ударов](modules/audio/impact-sounds/README.md), [Гоночные камеры](modules/camera/race-camera/README.md), [Комната гонки](modules/net/race-room/README.md), [Машина](modules/vehicles/car/README.md), [Капли на стекле](modules/vehicles/wet-glass/README.md), [Лес](modules/world/forest/README.md), [Песок](modules/world/sand/README.md), [Небо, день и ночь](modules/world/sky/README.md), [Рельеф и дороги](modules/world/terrain/README.md), [Вода](modules/world/water/README.md) |
 | [Fogline](projects/fogline.md) | шутер с туманом войны | Godot | выпущен | ничего | [Очередь звуков](modules/audio/sound-priority/README.md), [Управление касаниями](modules/input/touch-controls/README.md), [Предсказание выстрелов](modules/net/shot-prediction/README.md), [Сжатие снимков](modules/net/snapshot-codec/README.md), [Туман войны](modules/world/fog-of-war/README.md) |
+| [Мастерская рук](projects/hands-rig.md) | инструмент | Godot 4.7.2 | в работе | ничего | [Руки с оружием](modules/combat/weapon-hands/README.md), [Мастерская рук](modules/tools/hands-rig/README.md), [Руки водителя](modules/vehicles/driver-hands/README.md) |
 | [Mogalka Hub](projects/hub.md) | лаунчер | Electron | выпущен | ничего | [Друзья, группа, чат, комнаты](modules/social/hub/README.md) |

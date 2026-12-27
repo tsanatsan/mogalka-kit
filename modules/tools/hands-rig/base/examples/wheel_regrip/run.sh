@@ -1,0 +1,5 @@
+# run.sh сценарий.gd секунд аргументы...: сначала проверка синтаксиса (сразу выход), потом запуск; первая ошибка скрипта его останавливает
+cd "${WORK:?задай рабочую папку: export WORK=...}"; cp ~/.claude/skills/hands-rig/scripts/*.gd gt/; G=/Applications/Godot.app/Contents/MacOS/Godot; S=$1; T=$2; shift 2
+for f in arm_rig wheel_hands pistol_hands ${S%.gd}; do [ -f gt/$f.gd ] && (perl -e 'alarm 15; exec @ARGV' $G --headless --path gt --check-only -s $f.gd 2>&1 | grep -A1 "Parse Error\|Compile Error" | sed "s/^/$f /" > /tmp/ck_$f.txt) & done; wait
+for f in arm_rig wheel_hands pistol_hands ${S%.gd}; do [ -s /tmp/ck_$f.txt ] && cat /tmp/ck_$f.txt && B=1; done; rm -f /tmp/ck_*; [ -n "$B" ] && exit 1
+perl -e '$t=shift;$p=open(F,"-|",@ARGV)//die;$SIG{ALRM}=sub{print "ВРЕМЯ ВЫШЛО\n";kill 9,$p;exit 1};alarm $t;while(<F>){next if /^(Godot|OpenGL|Metal|\s*$)/;print;if(/SCRIPT ERROR/){for(1..3){print scalar <F>};kill 9,$p;exit 1}}' $T sh -c 'exec "$@" 2>&1' x $G $H ${RES:+--resolution $RES} --path gt -s $S --position 0,0 -- "$@"

@@ -1,0 +1,4 @@
+# bash run.sh ПАПКА test.gd|shot.gd [аргументы]: чистый проект из примера и base/, импорт как в настоящей игре, запуск
+D="$(cd "$(dirname "$0")" && pwd)"; P=$1; S=$2; shift 2; G=${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}; mkdir -p $P/base; cp $D/*.gd $D/project.godot $P/; cp $D/../base/* $P/base/
+[ "$S" = test.gd ] && H=--headless; [ -f $P/.godot/ok ] && [ ! $D/../base/hand_r.glb -nt $P/.godot/ok ] || { perl -e 'alarm 60; exec @ARGV' $G --headless --path $P --import 2>&1 | grep -iE "error" | grep -v "UVs are required" ; touch $P/.godot/ok; }
+perl -e '$t=shift;$p=open(F,"-|",@ARGV)//die;$SIG{ALRM}=sub{print "ВРЕМЯ ВЫШЛО\n";kill 9,$p;exit 1};alarm $t;while(<F>){next if /^(Godot|OpenGL|Metal|\s*$)/;print;if(/SCRIPT ERROR/){for(1..3){print scalar <F>};kill 9,$p;exit 1}}' ${T:-55} sh -c 'exec "$@" 2>&1' x $G $H --path $P -s $S -- "$@"; cp $D/../ОПЫТ.md $P/ 2>/dev/null || true
