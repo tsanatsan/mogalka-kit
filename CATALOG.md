@@ -72,6 +72,7 @@
 
 | Модуль | Что даёт | Откуда | Состояние | Версии | Кто использует |
 |---|---|---|---|---|---|
+| [Статистика с согласия](modules/tools/analytics/README.md) | Отправка событий всех игр в PostHog через лаунчер, один псевдоним, очередь с пределами, FPS и пинг | [Mogalka Hub](projects/hub.md) | ✅ готов, можно брать | base 1.0.0 | [Mogalka Hub](projects/hub.md): base 1.0.0 |
 | [Мастерская рук](modules/tools/hands-rig/README.md) | Навык для Claude и расчёт, скелет, хват любого предмета, сборка рук, правила и ошибки | [Мастерская рук](projects/hands-rig.md) | ✅ готов, можно брать | base 0.1.0 | нет |
 
 ## Проекты
@@ -81,4 +82,4 @@
 | [Club Racing](projects/club-racing.md) | гонки | Godot 4.7.2 | выпущен | ничего | [Боты для гонок](modules/ai/racing-bots/README.md), [Звуки ударов](modules/audio/impact-sounds/README.md), [Гоночные камеры](modules/camera/race-camera/README.md), [Комната гонки](modules/net/race-room/README.md), [Машина](modules/vehicles/car/README.md), [Капли на стекле](modules/vehicles/wet-glass/README.md), [Лес](modules/world/forest/README.md), [Песок](modules/world/sand/README.md), [Небо, день и ночь](modules/world/sky/README.md), [Рельеф и дороги](modules/world/terrain/README.md), [Вода](modules/world/water/README.md) |
 | [Fogline](projects/fogline.md) | шутер с туманом войны | Godot | выпущен | ничего | [Очередь звуков](modules/audio/sound-priority/README.md), [Управление касаниями](modules/input/touch-controls/README.md), [Предсказание выстрелов](modules/net/shot-prediction/README.md), [Сжатие снимков](modules/net/snapshot-codec/README.md), [Туман войны](modules/world/fog-of-war/README.md) |
 | [Мастерская рук](projects/hands-rig.md) | инструмент | Godot 4.7.2 | в работе | ничего | [Руки с оружием](modules/combat/weapon-hands/README.md), [Мастерская рук](modules/tools/hands-rig/README.md), [Руки водителя](modules/vehicles/driver-hands/README.md) |
-| [Mogalka Hub](projects/hub.md) | лаунчер | Electron | выпущен | ничего | [Друзья, группа, чат, комнаты](modules/social/hub/README.md) |
+| [Mogalka Hub](projects/hub.md) | лаунчер | Electron | выпущен | analytics/base@1.0.0 | [Друзья, группа, чат, комнаты](modules/social/hub/README.md), [Статистика с согласия](modules/tools/analytics/README.md) |
